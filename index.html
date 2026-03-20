@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Luanda City Hostel</title>
+<link rel="shortcut icon" href="assets/img/logo city.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ADMIN FLOAT -->
+<div class="admin-float">
+  <a href="admin.html"><i class="bi bi-shield-lock"></i> Admin</a>
+</div>
+
+<!-- TOAST STACK -->
+<div class="site-toast-stack" id="siteToastStack"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="assets/img/logo city.png" alt="logo">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about" data-pt="Sobre" data-en="About">Sobre</a></li>
+    <li><a href="#quartos" data-pt="Quartos" data-en="Rooms">Quartos</a></li>
+    <li><a href="#instalacoes" data-pt="Instalacoes" data-en="Facilities">Instalacoes</a></li>
+    <li><a href="#atividades" data-pt="Atividades" data-en="Activities">Atividades</a></li>
+    <li><a href="#galeria" data-pt="Galeria" data-en="Gallery">Galeria</a></li>
+    <li><a href="#avaliacoes" data-pt="Avaliacoes" data-en="Reviews">Avaliacoes</a></li>
+    <li><a href="#contactos" data-pt="Contactos" data-en="Contacts">Contactos</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.7rem;">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="admin.html" class="btn-nav-admin"><i class="bi bi-shield-lock"></i> Admin</a>
+    <a href="#reservas" class="btn-nav-reserve" data-pt="Reservar" data-en="Book Now">Reservar</a>
+    <button class="hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-nav-btn" onclick="closeMobileNav()"><i class="bi bi-x-lg"></i></button>
+  <ul>
+    <li><a href="#about" onclick="closeMobileNav()" data-pt="Sobre" data-en="About">Sobre</a></li>
+    <li><a href="#quartos" onclick="closeMobileNav()" data-pt="Quartos" data-en="Rooms">Quartos</a></li>
+    <li><a href="#instalacoes" onclick="closeMobileNav()" data-pt="Instalacoes" data-en="Facilities">Instalacoes</a></li>
+    <li><a href="#atividades" onclick="closeMobileNav()" data-pt="Atividades" data-en="Activities">Atividades</a></li>
+    <li><a href="#galeria" onclick="closeMobileNav()" data-pt="Galeria" data-en="Gallery">Galeria</a></li>
+    <li><a href="#avaliacoes" onclick="closeMobileNav()" data-pt="Avaliacoes" data-en="Reviews">Avaliacoes</a></li>
+    <li><a href="#reservas" onclick="closeMobileNav()" data-pt="Reservar" data-en="Book Now">Reservar</a></li>
+    <li><a href="#contactos" onclick="closeMobileNav()" data-pt="Contactos" data-en="Contacts">Contactos</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <div class="lang-switch" style="margin-top:1.5rem;">
+    <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1527576539890-dfa815648363?w=1600&auto=format&fit=crop')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1469041797191-50ace28483c3?w=1600&auto=format&fit=crop')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&auto=format&fit=crop')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-pt="Luanda, Angola" data-en="Luanda, Angola">Luanda, Angola</p>
+    <h1 class="hero-title">
+      <span data-pt="Bem-vindo ao" data-en="Welcome to">Bem-vindo ao</span><br>
+      <span style="color:var(--gold)">Luanda City Hostel</span>
+    </h1>
+    <p class="hero-sub" data-pt="O teu lar de mochileiro no coracao de Luanda. Dormitorios acolhedores, experiencias autenticas e comunidade de viajantes." data-en="Your backpacker home in the heart of Luanda. Cozy dorms, authentic experiences and a vibrant traveler community.">
+      O teu lar de mochileiro no coracao de Luanda. Dormitorios acolhedores, experiencias autenticas e comunidade de viajantes.
+    </p>
+    <div class="hero-ctas">
+      <a href="#reservas" class="btn-gold" data-pt="Reservar Agora" data-en="Book Now">Reservar Agora</a>
+      <a href="#quartos" class="btn-outline-gold" data-pt="Ver Quartos" data-en="View Rooms">Ver Quartos</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span data-pt="Explorar" data-en="Explore">Explorar</span></div>
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=800&auto=format&fit=crop" alt="Viajantes">
+          <div class="about-img-badge">
+            <strong>2019</strong>
+            <span data-pt="Desde" data-en="Est.">Desde</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal" style="transition-delay:.15s">
+        <p class="section-eyebrow" data-pt="Sobre nos" data-en="About Us">Sobre nos</p>
+        <h2 class="section-title" data-pt="O Hostel que se torna a tua segunda casa" data-en="The Hostel That Becomes Your Second Home">O Hostel que se torna a tua segunda casa</h2>
+        <div class="section-line"></div>
+        <p class="section-desc mb-3" data-pt="No centro de Luanda, o Luanda City Hostel e o ponto de encontro dos mochileiros que buscam aventura, cultura e coneccao humana. Oferecemos conforto sem abrir mao do espirito livre da viagem." data-en="In the heart of Luanda, the Luanda City Hostel is the meeting point for backpackers seeking adventure, culture and human connection. We offer comfort without giving up the free spirit of travel.">
+          No centro de Luanda, o Luanda City Hostel e o ponto de encontro dos mochileiros que buscam aventura, cultura e coneccao humana. Oferecemos conforto sem abrir mao do espirito livre da viagem.
+        </p>
+        <p class="section-desc mb-4" data-pt="Recepcao aberta de 08:00 as 22:00. Localizados na Rua da Jaco, a poucos minutos das principais atraccoes da cidade." data-en="Reception open 08:00 to 22:00. Located on Rua da Jaco, minutes from the main city attractions.">
+          Recepcao aberta de 08:00 as 22:00. Localizados na Rua da Jaco, a poucos minutos das principais atraccoes da cidade.
+        </p>
+        <a href="#reservas" class="btn-outline-gold" data-pt="Faz a tua Reserva" data-en="Make Your Booking">Faz a tua Reserva</a>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label" data-pt="Viajantes/Mes" data-en="Travelers/Month">Viajantes/Mes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">48</div>
+            <div class="stat-label" data-pt="Camas" data-en="Beds">Camas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.8</div>
+            <div class="stat-label" data-pt="Avaliacao" data-en="Rating">Avaliacao</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROOMS ===== -->
+<section id="quartos">
+  <div class="container">
+    <div class="row mb-3 reveal">
+      <div class="col-lg-6">
+        <p class="section-eyebrow" data-pt="Alojamento" data-en="Accommodation">Alojamento</p>
+        <h2 class="section-title" data-pt="Escolhe o teu Espaco" data-en="Choose Your Space">Escolhe o teu Espaco</h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+    <div class="room-tabs reveal">
+      <button class="room-tab active" onclick="switchTab('dorms')" data-pt="Dormitorios Partilhados" data-en="Shared Dorms">Dormitorios Partilhados</button>
+      <button class="room-tab" onclick="switchTab('privates')" data-pt="Quartos Privados" data-en="Private Rooms">Quartos Privados</button>
+    </div>
+    <div class="room-panel active" id="panel-dorms">
+      <div class="row g-4" id="dormsContainer">
+        <div class="col-12 text-center" style="padding:2rem;color:var(--muted);">A carregar quartos...</div>
+      </div>
+    </div>
+    <div class="room-panel" id="panel-privates">
+      <div class="row g-4" id="privatesContainer">
+        <div class="col-12 text-center" style="padding:2rem;color:var(--muted);">A carregar quartos...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FACILITIES ===== -->
+<section id="instalacoes">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-6">
+        <p class="section-eyebrow" data-pt="O que oferecemos" data-en="What We Offer">O que oferecemos</p>
+        <h2 class="section-title" data-pt="Instalacoes & Comodidades" data-en="Facilities & Amenities">Instalacoes &amp; Comodidades</h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+    <div class="facility-grid reveal">
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-wifi"></i></div><h3 class="facility-name">WiFi</h3><p class="facility-desc" data-pt="Internet de alta velocidade em todas as areas. Ideal para trabalho remoto." data-en="High-speed internet in all areas. Ideal for remote work.">Internet de alta velocidade em todas as areas. Ideal para trabalho remoto.</p></div>
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-egg-fried"></i></div><h3 class="facility-name" data-pt="Cozinha Partilhada" data-en="Shared Kitchen">Cozinha Partilhada</h3><p class="facility-desc" data-pt="Cozinha totalmente equipada para preparares as tuas refeicoes." data-en="Fully equipped kitchen to prepare your meals.">Cozinha totalmente equipada para preparares as tuas refeicoes.</p></div>
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-cup-hot"></i></div><h3 class="facility-name">Lounge</h3><p class="facility-desc" data-pt="Espaco de convivio com TV, jogos de mesa e ambiente descontraido." data-en="Social space with TV, board games and a relaxed vibe.">Espaco de convivio com TV, jogos de mesa e ambiente descontraido.</p></div>
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-bag-check"></i></div><h3 class="facility-name" data-pt="Lavandaria" data-en="Laundry">Lavandaria</h3><p class="facility-desc" data-pt="Maquinas de uso livre disponives no hostel." data-en="Self-service machines available on-site.">Maquinas de uso livre disponives no hostel.</p></div>
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-safe2"></i></div><h3 class="facility-name" data-pt="Armarios Seguros" data-en="Safe Lockers">Armarios Seguros</h3><p class="facility-desc" data-pt="Armarios com cadeado em todos os dormitorios." data-en="Padlock lockers in all dorms.">Armarios com cadeado em todos os dormitorios.</p></div>
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-geo-alt"></i></div><h3 class="facility-name" data-pt="Localizacao Central" data-en="Central Location">Localizacao Central</h3><p class="facility-desc" data-pt="Rua da Jaco, 5 minutos das principais atraccoes de Luanda." data-en="Rua da Jaco, 5 minutes from Luanda's top attractions.">Rua da Jaco, 5 minutos das principais atraccoes de Luanda.</p></div>
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-car-front"></i></div><h3 class="facility-name">Transfer &amp; Taxi</h3><p class="facility-desc" data-pt="Organizamos transferes do aeroporto e taxis a pedido." data-en="We arrange airport transfers and taxis on request.">Organizamos transferes do aeroporto e taxis a pedido.</p></div>
+      <div class="facility-item"><div class="facility-icon"><i class="bi bi-moon-stars"></i></div><h3 class="facility-name" data-pt="Recepcao 08-22h" data-en="Reception 08-22h">Recepcao 08-22h</h3><p class="facility-desc" data-pt="Equipa disponivel das 8h as 22h para qualquer necessidade." data-en="Team available 8am to 10pm for any need.">Equipa disponivel das 8h as 22h para qualquer necessidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACTIVITIES ===== -->
+<section id="atividades">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-6">
+        <p class="section-eyebrow" data-pt="Explora Luanda" data-en="Explore Luanda">Explora Luanda</p>
+        <h2 class="section-title" data-pt="Atividades & Experiencias" data-en="Activities & Experiences">Atividades &amp; Experiencias</h2>
+        <div class="section-line"></div>
+        <p class="section-desc" data-pt="Descobre o melhor de Angola com os nossos tours e experiencias locais organizados pela equipa do hostel." data-en="Discover the best of Angola with our tours and local experiences organized by the hostel team.">Descobre o melhor de Angola com os nossos tours e experiencias locais organizados pela equipa do hostel.</p>
+      </div>
+    </div>
+    <div class="row g-4" id="activitiesContainer">
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="activity-card">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&auto=format&fit=crop" alt="Tour">
+          <div class="activity-overlay"></div>
+          <div class="activity-info">
+            <p class="activity-cat" data-pt="Tour Urbano" data-en="City Tour">Tour Urbano</p>
+            <h3 class="activity-name" data-pt="Tour pela Cidade de Luanda" data-en="Luanda City Tour">Tour pela Cidade de Luanda</h3>
+            <p class="activity-desc-sm" data-pt="Fortaleza de Sao Miguel, Ilha de Luanda e a Baixa." data-en="Fortaleza de Sao Miguel, Ilha de Luanda and downtown.">Fortaleza de Sao Miguel, Ilha de Luanda e a Baixa.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.1s">
+        <div class="activity-card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop" alt="Praia">
+          <div class="activity-overlay"></div>
+          <div class="activity-info">
+            <p class="activity-cat" data-pt="Natureza" data-en="Nature">Natureza</p>
+            <h3 class="activity-name" data-pt="Praias de Angola" data-en="Angola's Beaches">Praias de Angola</h3>
+            <p class="activity-desc-sm" data-pt="Praias paradisiacas a pouca distancia de Luanda." data-en="Paradise beaches just a short distance from Luanda.">Praias paradisiacas a pouca distancia de Luanda.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.2s">
+        <div class="activity-card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop" alt="Gastronomia">
+          <div class="activity-overlay"></div>
+          <div class="activity-info">
+            <p class="activity-cat" data-pt="Gastronomia" data-en="Gastronomy">Gastronomia</p>
+            <h3 class="activity-name" data-pt="Gastronomia Angolana" data-en="Angolan Cuisine">Gastronomia Angolana</h3>
+            <p class="activity-desc-sm" data-pt="Culinaria angolana autentica com guias locais." data-en="Authentic Angolan cuisine with local guides.">Culinaria angolana autentica com guias locais.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="galeria">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-12 text-center">
+        <p class="section-eyebrow" data-pt="Fotos" data-en="Photos">Fotos</p>
+        <h2 class="section-title" data-pt="Galeria" data-en="Gallery">Galeria</h2>
+        <div class="section-line mx-auto"></div>
+      </div>
+    </div>
+    <div class="gallery-grid reveal" id="galleryContainer">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=800&auto=format&fit=crop" alt=""><div class="gallery-item-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=400&auto=format&fit=crop" alt=""><div class="gallery-item-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1527576539890-dfa815648363?w=400&auto=format&fit=crop" alt=""><div class="gallery-item-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1469041797191-50ace28483c3?w=800&auto=format&fit=crop" alt=""><div class="gallery-item-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop" alt=""><div class="gallery-item-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&auto=format&fit=crop" alt=""><div class="gallery-item-overlay"><i class="bi bi-zoom-in"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="avaliacoes">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-6">
+        <p class="section-eyebrow" data-pt="O que dizem" data-en="What They Say">O que dizem</p>
+        <h2 class="section-title" data-pt="Avaliacoes dos Hospedes" data-en="Guest Reviews">Avaliacoes dos Hospedes</h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+    <div class="row g-4" id="reviewsContainer"></div>
+  </div>
+</section>
+
+<!-- ===== GUIDE ===== -->
+<section id="guia">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-6">
+        <p class="section-eyebrow" data-pt="Descobre Luanda" data-en="Discover Luanda">Descobre Luanda</p>
+        <h2 class="section-title" data-pt="Guia Turistico de Luanda" data-en="Luanda Travel Guide">Guia Turistico de Luanda</h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="guide-card"><img src="https://images.unsplash.com/photo-1560969184-10fe8719e047?w=400&auto=format&fit=crop" alt="Historia"><div class="guide-body"><p class="guide-cat" data-pt="Historia" data-en="History">Historia</p><h4 class="guide-title" data-pt="Fortaleza de Sao Miguel" data-en="Fortaleza de Sao Miguel">Fortaleza de Sao Miguel</h4><p class="guide-text" data-pt="Simbolo historico de Luanda, construido em 1576. Vista panoramica da baia." data-en="Historic symbol of Luanda, built in 1576. Panoramic bay view.">Simbolo historico de Luanda, construido em 1576. Vista panoramica da baia.</p></div></div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" style="transition-delay:.1s">
+        <div class="guide-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop" alt="Praia"><div class="guide-body"><p class="guide-cat" data-pt="Praias" data-en="Beaches">Praias</p><h4 class="guide-title" data-pt="Ilha de Luanda" data-en="Ilha de Luanda">Ilha de Luanda</h4><p class="guide-text" data-pt="Peninsula com praias populares, restaurantes de peixe fresco e vida noturna." data-en="Peninsula with popular beaches, fresh fish restaurants and nightlife.">Peninsula com praias populares, restaurantes de peixe fresco e vida noturna.</p></div></div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" style="transition-delay:.2s">
+        <div class="guide-card"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&auto=format&fit=crop" alt="Gastronomia"><div class="guide-body"><p class="guide-cat" data-pt="Gastronomia" data-en="Gastronomy">Gastronomia</p><h4 class="guide-title" data-pt="Gastronomia Angolana" data-en="Angolan Cuisine">Gastronomia Angolana</h4><p class="guide-text" data-pt="Prova o muamba de galinha e o calulu nos mercados locais." data-en="Try muamba de galinha and calulu at local markets.">Prova o muamba de galinha e o calulu nos mercados locais.</p></div></div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" style="transition-delay:.3s">
+        <div class="guide-card"><img src="https://images.unsplash.com/photo-1493707553966-843be36a9f2d?w=400&auto=format&fit=crop" alt="Arte"><div class="guide-body"><p class="guide-cat" data-pt="Cultura" data-en="Culture">Cultura</p><h4 class="guide-title" data-pt="Arte e Mercados" data-en="Art & Markets">Arte e Mercados</h4><p class="guide-text" data-pt="Visita o Mercado do Artesanato e descobre a arte angolana." data-en="Visit the Artisan Market and discover Angolan art.">Visita o Mercado do Artesanato e descobre a arte angolana.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING ===== -->
+<section id="reservas">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal">
+        <p class="section-eyebrow" data-pt="Reservas" data-en="Bookings">Reservas</p>
+        <h2 class="section-title" data-pt="Faz a tua Reserva" data-en="Make Your Booking">Faz a tua Reserva</h2>
+        <div class="section-line"></div>
+        <p class="section-desc mb-4" data-pt="Reserva diretamente connosco e garante o melhor preco. Confirmacao imediata por email." data-en="Book directly with us and get the best price. Immediate confirmation by email.">Reserva diretamente connosco e garante o melhor preco. Confirmacao imediata por email.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+          <div>
+            <div class="contact-lbl">Telefone</div>
+            <div class="contact-val"><a href="tel:+244923000222" id="phoneDisplay" style="color:var(--white);text-decoration:none;">+244 923 000 222</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <div class="contact-lbl">Email</div>
+            <div class="contact-val"><a href="mailto:info@luandacityhostel.com" id="emailDisplay" style="color:var(--white);text-decoration:none;">info@luandacityhostel.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-clock"></i></div>
+          <div>
+            <div class="contact-lbl" data-pt="Horario Recepcao" data-en="Reception Hours">Horario Recepcao</div>
+            <div class="contact-val" id="hoursDisplay">08:00 - 22:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal" style="transition-delay:.15s">
+        <div class="booking-wrap">
+          <div id="bookingFeedback" style="display:none;padding:.85rem;font-size:.82rem;margin-bottom:1.2rem;border-radius:2px;"></div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-lbl" data-pt="Nome Completo" data-en="Full Name">Nome Completo</label>
+              <input type="text" class="form-ctrl" id="bName" placeholder="Joao Silva">
+            </div>
+            <div class="col-md-6">
+              <label class="form-lbl">Email</label>
+              <input type="email" class="form-ctrl" id="bEmail" placeholder="joao@email.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-lbl">Check-in</label>
+              <input type="date" class="form-ctrl" id="bCheckin">
+            </div>
+            <div class="col-md-6">
+              <label class="form-lbl">Check-out</label>
+              <input type="date" class="form-ctrl" id="bCheckout">
+            </div>
+            <div class="col-md-6">
+              <label class="form-lbl" data-pt="Tipo de Quarto" data-en="Room Type">Tipo de Quarto</label>
+              <select class="form-ctrl" id="bRoom">
+                <option value="" data-pt="Selecionar..." data-en="Select...">Selecionar...</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-lbl" data-pt="Nr. Hospedes" data-en="Guests">Nr. Hospedes</label>
+              <select class="form-ctrl" id="bGuests">
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-lbl" data-pt="Pedidos Especiais" data-en="Special Requests">Pedidos Especiais</label>
+              <textarea class="form-ctrl" id="bNotes" rows="3" style="resize:vertical;" placeholder="..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-gold" style="width:100%;padding:.9rem;font-size:.82rem;" onclick="submitBooking()" data-pt="Confirmar Reserva" data-en="Confirm Booking">Confirmar Reserva</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section id="contactos">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-12">
+        <p class="section-eyebrow" data-pt="Fala connosco" data-en="Get in Touch">Fala connosco</p>
+        <h2 class="section-title" data-pt="Contactos" data-en="Contacts">Contactos</h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-5 reveal">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <div class="contact-lbl" data-pt="Endereco" data-en="Address">Endereco</div>
+            <div class="contact-val" id="addressDisplay">Rua da Jaco, Luanda, Angola</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+          <div>
+            <div class="contact-lbl">Telefone</div>
+            <div class="contact-val"><a href="tel:+244923000222" id="phoneDisplay2" style="color:var(--white);text-decoration:none;">+244 923 000 222</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <div class="contact-lbl">Email</div>
+            <div class="contact-val"><a href="mailto:info@luandacityhostel.com" id="emailDisplay2" style="color:var(--white);text-decoration:none;">info@luandacityhostel.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-clock"></i></div>
+          <div>
+            <div class="contact-lbl" data-pt="Recepcao" data-en="Reception">Recepcao</div>
+            <div class="contact-val" id="hoursDisplay2">08:00 - 22:00</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-building"></i></div>
+          <div>
+            <div class="contact-lbl" data-pt="Hostel" data-en="Hostel">Hostel</div>
+            <div class="contact-val" id="nameDisplay">Luanda City Hostel</div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal" style="transition-delay:.15s">
+        <iframe class="map-embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126094!2d13.2343512!3d-8.8368201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a51f15cdc8d2c7d%3A0x850c1c3a3bdb7a26!2sLuanda%2C%20Angola!5e0!3m2!1spt!2s!4v1700000000000!5m2!1spt!2s"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><img src="data:image/png;base64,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" alt="LCH"></div>
+    <p class="footer-copy" data-pt="&copy; 2025 Luanda City Hostel. Todos os direitos reservados." data-en="&copy; 2025 Luanda City Hostel. All rights reserved.">&copy; 2025 Luanda City Hostel. Todos os direitos reservados.</p>
+    <div class="footer-links">
+      <a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
+      <a href="#quartos" data-pt="Quartos" data-en="Rooms">Quartos</a>
+      <a href="#reservas" data-pt="Reservas" data-en="Bookings">Reservas</a>
+      <a href="#contactos" data-pt="Contactos" data-en="Contacts">Contactos</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()"><i class="bi bi-x-lg"></i></button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+</script>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
